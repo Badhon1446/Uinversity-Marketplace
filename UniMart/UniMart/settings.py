@@ -189,6 +189,10 @@ SSLCOMMERZ_STORE_PASSWORD='ECiMjpbTDHdX'
 SSLCOMMERZ_PAYMENT_URL ='https://sandbox.sslcommerz.com/gwprocess/v4/api.php'
 SSLCOMMERZ_VALIDATION_URL ='https://sandbox.sslcommerz.com/validator/api/validationserverAPI.php'
 
+
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+
 #for send email 
 
 EMAIL_BACKEND = "anymail.backends.resend.EmailBackend"
