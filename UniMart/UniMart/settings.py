@@ -84,6 +84,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
 
                 'martapp.context_processors.get_total_items',
+                'martapp.context_processors.user_avatar',
             ],
         },
     },

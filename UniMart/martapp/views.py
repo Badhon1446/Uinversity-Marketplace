@@ -76,8 +76,8 @@ def register(request):
             password=password1,
             is_active=is_active
         )
-        profile = models.Profile.objects.create(user=user)
-        auth_login(request,user)
+        profile, _ = models.Profile.objects.get_or_create(user=user)
+        auth_login(request, user, backend='allauth.account.auth_backends.AuthenticationBackend')
         messages.success(request,"Registration successful!")
         return redirect('home')
 
@@ -113,7 +113,7 @@ def home(request):
 @login_required(login_url='login')
 def profile(request):
     user = request.user
-    profile = user.profile
+    profile, _ = models.Profile.objects.get_or_create(user=user)
 
     orders = models.Order.objects.filter(user=user).prefetch_related('order__product')
     total_items = sum(item.quantity for order in orders for item in order.order.all())
@@ -135,7 +135,7 @@ def profile(request):
 def edit_profile(request):
 
     user = request.user
-    profile = user.profile
+    profile, _ = models.Profile.objects.get_or_create(user=user)
     if request.method =='POST':
         user.first_name = request.POST.get('name')
         user.last_name = request.POST.get('last_name')

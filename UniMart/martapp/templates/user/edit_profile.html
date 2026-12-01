@@ -19,10 +19,13 @@
                     {% if profile.image %}
                     <img src="{{ profile.image.url }}" alt="Current Profile"
                         class="w-32 h-32 rounded-full object-cover border-4 border-gray-100 shadow-md">
+                    {% elif user_avatar_url %}
+                    <img src="{{ user_avatar_url }}" alt="Current Profile" referrerpolicy="no-referrer"
+                        class="w-32 h-32 rounded-full object-cover border-4 border-gray-100 shadow-md">
                     {% else %}
                     <div class="w-32 h-32 rounded-full bg-gray-200 flex items-center justify-center">
                         <span class="text-gray-500 text-3xl font-bold">
-                            {{ user.first_name|first|upper }}
+                            {{ user.first_name|default:user.username|first|upper }}
                         </span>
                     </div>
                     {% endif %}
